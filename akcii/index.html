@@ -169,8 +169,43 @@ window.ym=window.ym||function(){(window.ym.a=window.ym.a||[]).push(arguments)};w
 ym(113579645,'init',{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
 window.addEventListener('load',function(){var k=document.createElement('script');k.async=1;k.src='https://mc.yandex.ru/metrika/tag.js?id=113579645';document.head.appendChild(k);});
 </script>
+
+<style id="sitebar-css">
+.sbar{position:absolute;top:0;left:0;right:0;z-index:30;background:linear-gradient(180deg,rgba(11,12,13,.82),rgba(11,12,13,0))}
+.sbar-in{display:flex;align-items:center;gap:24px;height:78px}
+.slogo{font-family:var(--ui);font-weight:600;font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:#fff;white-space:nowrap}
+.snav{display:flex;gap:26px;margin-left:auto;align-items:center}
+.snav a,.sdd-b{font-family:var(--ui);font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.82);white-space:nowrap;transition:color .3s ease}
+.snav a:hover,.sdd-b:hover,.sdd.open .sdd-b{color:#fff}
+.sdd{position:relative;display:flex;align-items:center}
+.sdd-b{background:none;border:0;padding:0;margin:0;cursor:pointer;line-height:inherit;display:inline-flex;align-items:center;gap:8px}
+.sdd-b::after{content:"";width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.sburger{display:none;margin-left:auto;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;padding:9px 14px;font-family:var(--ui);font-size:11px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+@media (min-width:901px){
+  .sdd{height:78px}
+  .sdd-m{position:absolute;top:100%;left:-24px;min-width:240px;display:flex;flex-direction:column;padding:10px 0 14px;background:rgba(11,12,13,.97);border-top:1px solid var(--brass);
+    opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
+  .sdd:hover .sdd-m,.sdd:focus-within .sdd-m,.sdd.open .sdd-m{opacity:1;visibility:visible;transform:none}
+  .sdd-m a{padding:11px 24px}
+  .sdd-m a:hover{color:var(--brass)}
+}
+@media (min-width:901px) and (max-width:1120px){.snav{gap:14px}.snav a,.sdd-b{font-size:11px;letter-spacing:.06em}}
+@media (max-width:900px){
+  .sburger{display:block}
+  .snav{display:none}
+  .snav.open{display:flex;flex-direction:column;align-items:flex-start;position:absolute;top:78px;left:0;right:0;background:rgba(11,12,13,.97);padding:22px 24px;gap:18px;max-height:calc(100svh - 78px);overflow-y:auto}
+  .sdd{flex-direction:column;align-items:flex-start;gap:14px}
+  .sdd-b{color:rgba(255,255,255,.45);cursor:default;font-size:11px}
+  .sdd-b::after{display:none}
+  .sdd-m{display:flex;flex-direction:column;gap:14px;padding-left:16px;border-left:1px solid rgba(200,163,90,.55)}
+}
+@media(max-width:430px){.slogo{font-size:12px;letter-spacing:.1em}}
+@media (prefers-reduced-motion:reduce){.sdd-m{transition:none}}
+</style>
 </head>
 <body>
+
+<!--sitebar--><div class="sbar"><div class="wrap sbar-in"><a class="slogo" href="/">Александр Пеккер</a><button class="sburger" type="button" aria-label="Меню">Меню</button><nav class="snav" aria-label="Разделы сайта"><a href="/podbor/">Подбор</a><div class="sdd"><button class="sdd-b" type="button" aria-expanded="false">Районы</button><div class="sdd-m"><a href="/rayony/">Районы Батуми</a><a href="/tbilisi/">Тбилиси</a></div></div><div class="sdd"><button class="sdd-b" type="button" aria-expanded="false">Покупателю</button><div class="sdd-m"><a href="/vnzh/">ВНЖ Грузии</a><a href="/nalogi/">Налоги</a><a href="/pereezd/">Переезд</a><a href="/rossiyanam/">Покупка из России</a><a href="/investicii/">Инвестиции</a></div></div><a href="/invest-tur/">Инвест-тур</a><a href="/novosti/">Новости</a></nav></div></div><script>(function(){var n=document.querySelector(".snav");document.querySelector(".sburger").addEventListener("click",function(e){n.classList.toggle("open");e.stopPropagation()});document.querySelectorAll(".sdd-b").forEach(function(b){b.addEventListener("click",function(e){var d=b.parentNode,o=!d.classList.contains("open");document.querySelectorAll(".sdd.open").forEach(function(x){x.classList.remove("open")});if(o)d.classList.add("open");b.setAttribute("aria-expanded",o?"true":"false");e.stopPropagation()})});document.addEventListener("click",function(){document.querySelectorAll(".sdd.open").forEach(function(x){x.classList.remove("open")})})})();</script><!--/sitebar-->
 <header class="hero">
   <picture><source media="(min-width:901px)" srcset="img/sport.webp"><img src="img/sport-800.webp" alt="" width="1400" height="875" fetchpriority="high"></picture>
   <div class="wrap">

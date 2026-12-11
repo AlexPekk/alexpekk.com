@@ -330,6 +330,34 @@ footer a:hover::after,.nav a:hover::after{transform:scaleX(1)}
 /* 11.12.2026 цена-диапазон на телефоне в одну строку (VR Vake: $3 100 - 4 500 за м²) */
 .lot .price{white-space:nowrap}
 @media(max-width:420px){.lot .price{font-size:clamp(22px,7.4vw,32px)}}
+/* 11.12.2026 меню с выпадающими группами: Подбор · Районы ▾ · Покупателю ▾ · Инвест-тур · Новости. Разметку ставит tools/menu.py */
+.dd{position:relative;display:flex;align-items:center}
+.dd-b{background:none;border:0;padding:0;margin:0;cursor:pointer;line-height:inherit;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+  font-family:var(--ui);font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.82);transition:color .3s ease}
+.dd-b::after{content:"";width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s ease}
+.dd-b:hover,.dd-b.on,.dd.open .dd-b{color:#fff}
+.nav>a{white-space:nowrap}
+@media (min-width:901px){
+  .nav{align-items:center;flex-wrap:nowrap}
+  .dd{height:78px}
+  .dd-m{position:absolute;top:100%;left:-24px;min-width:240px;display:flex;flex-direction:column;padding:10px 0 14px;
+    background:rgba(11,12,13,.97);border-top:1px solid var(--brass);opacity:0;visibility:hidden;transform:translateY(6px);
+    transition:opacity .2s ease,transform .2s ease,visibility .2s}
+  .dd:hover .dd-m,.dd:focus-within .dd-m,.dd.open .dd-m{opacity:1;visibility:visible;transform:none}
+  .dd:hover .dd-b::after,.dd.open .dd-b::after{transform:translateY(1px) rotate(225deg)}
+  .dd-m a{padding:11px 24px;white-space:nowrap}
+  .dd-m a::after{display:none}
+  .dd-m a:hover,.dd-m a[aria-current]{color:var(--brass)}
+}
+@media (min-width:901px) and (max-width:1120px){.dd-b{font-size:11px;letter-spacing:.06em}.nav{gap:16px}}
+@media (max-width:900px){
+  .nav.open{max-height:calc(100svh - 78px);overflow-y:auto}
+  .dd{flex-direction:column;align-items:flex-start;gap:14px}
+  .dd-b{color:rgba(255,255,255,.45);cursor:default;font-size:11px}
+  .dd-b::after{display:none}
+  .dd-m{display:flex;flex-direction:column;gap:14px;padding-left:16px;border-left:1px solid rgba(200,163,90,.55)}
+}
+@media (prefers-reduced-motion:reduce){.dd-m,.dd-b::after{transition:none}}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=2">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png?v=2">
@@ -357,10 +385,9 @@ footer a:hover::after,.nav a:hover::after{transform:scaleX(1)}
     <button class="burger" aria-label="Меню">Меню</button>
     <nav class="nav">
       <a href="/podbor/">Подбор</a>
-      <a href="/rayony/" aria-current="page">Районы</a>
-      <a href="/vnzh/">ВНЖ</a>
-      <a href="/nalogi/">Налоги</a>
-      <a href="/pereezd/">Переезд</a>
+      <div class="dd"><button class="dd-b on" type="button" aria-expanded="false">Районы</button><div class="dd-m"><a href="/rayony/" aria-current="page">Районы Батуми</a><a href="/tbilisi/">Тбилиси</a></div></div>
+      <div class="dd"><button class="dd-b" type="button" aria-expanded="false">Покупателю</button><div class="dd-m"><a href="/vnzh/">ВНЖ Грузии</a><a href="/nalogi/">Налоги</a><a href="/pereezd/">Переезд</a><a href="/rossiyanam/">Покупка из России</a><a href="/investicii/">Инвестиции</a></div></div>
+      <a href="/invest-tur/">Инвест-тур</a>
       <a href="/novosti/">Новости</a>
     </nav>
     <a class="hot" href="/akcii/"><i></i><span class="hot-l">Акции и пресейлы</span><span class="hot-s">Акции</span></a>
@@ -496,6 +523,7 @@ footer a:hover::after,.nav a:hover::after{transform:scaleX(1)}
         <a href="/tbilisi/">Тбилиси</a>
         <a href="/investicii/">Инвестиции</a>
         <a href="/rossiyanam/">Покупка из России</a>
+        <a href="/invest-tur/">Инвест-тур</a>
         <a href="/novosti/">Новости</a>
         <a href="/privacy/">Обработка данных</a>
       </div>
@@ -576,5 +604,6 @@ document.addEventListener('click',function(e){
   a.replaceWith(f); if(window.ym)ym(113579645,'reachGoal','video');
 });
 </script>
+<script id="menu-js">document.querySelectorAll(".dd-b").forEach(function(b){b.addEventListener("click",function(e){var d=b.parentNode,o=!d.classList.contains("open");document.querySelectorAll(".dd.open").forEach(function(x){x.classList.remove("open");x.firstChild.setAttribute("aria-expanded","false")});if(o){d.classList.add("open");b.setAttribute("aria-expanded","true")}e.stopPropagation()})});document.addEventListener("click",function(){document.querySelectorAll(".dd.open").forEach(function(x){x.classList.remove("open");x.firstChild.setAttribute("aria-expanded","false")})});</script>
 </body>
 </html>

@@ -376,11 +376,10 @@ footer a:hover::after,.nav a:hover::after{transform:scaleX(1)}
     <button class="burger" aria-label="Меню">Меню</button>
     <nav class="nav">
       <a href="/podbor/">Подбор</a>
-      <a href="/rayony/">Районы</a>
-      <a href="/vnzh/">ВНЖ</a>
-      <a href="/nalogi/">Налоги</a>
-      <a href="/pereezd/">Переезд</a>
-      <a href="/novosti/">Новости</a>
+      <div class="dd"><button class="dd-b" type="button" aria-expanded="false">Районы</button><div class="dd-m"><a href="/rayony/">Районы Батуми</a><a href="/tbilisi/">Тбилиси</a></div></div>
+      <div class="dd"><button class="dd-b" type="button" aria-expanded="false">Покупателю</button><div class="dd-m"><a href="/vnzh/">ВНЖ Грузии</a><a href="/nalogi/">Налоги</a><a href="/pereezd/">Переезд</a><a href="/rossiyanam/">Покупка из России</a><a href="/investicii/">Инвестиции</a></div></div>
+      <a href="/invest-tur/">Инвест-тур</a>
+      <a href="/novosti/" aria-current="page">Новости</a>
     </nav>
     <a class="hot" href="/akcii/"><i></i><span class="hot-l">Акции и пресейлы</span><span class="hot-s">Акции</span></a>
     </div>
@@ -457,6 +456,7 @@ footer a:hover::after,.nav a:hover::after{transform:scaleX(1)}
         <a href="/tbilisi/">Тбилиси</a>
         <a href="/investicii/">Инвестиции</a>
         <a href="/rossiyanam/">Покупка из России</a>
+        <a href="/invest-tur/">Инвест-тур</a>
         <a href="/novosti/">Новости</a>
         <a href="/privacy/">Обработка данных</a>
       </div>
@@ -537,5 +537,6 @@ document.addEventListener('click',function(e){
   a.replaceWith(f); if(window.ym)ym(113579645,'reachGoal','video');
 });
 </script>
+<script id="menu-js">document.querySelectorAll(".dd-b").forEach(function(b){b.addEventListener("click",function(e){var d=b.parentNode,o=!d.classList.contains("open");document.querySelectorAll(".dd.open").forEach(function(x){x.classList.remove("open");x.firstChild.setAttribute("aria-expanded","false")});if(o){d.classList.add("open");b.setAttribute("aria-expanded","true")}e.stopPropagation()})});document.addEventListener("click",function(){document.querySelectorAll(".dd.open").forEach(function(x){x.classList.remove("open");x.firstChild.setAttribute("aria-expanded","false")})});</script>
 </body>
 </html>
