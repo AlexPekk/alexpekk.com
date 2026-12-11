@@ -278,3 +278,31 @@ footer a:hover::after,.nav a:hover::after{right:0}
 .photo-band .points li{color:rgba(255,255,255,.75)}
 @media(max-width:430px){.top .wrap{padding-inline:16px}.logo{font-size:12px;letter-spacing:.1em}.hot{padding:8px 10px;letter-spacing:.12em}.burger{padding:8px 10px;margin-left:8px}}
 @media(max-width:370px){.logo{font-size:11px;letter-spacing:.06em}.hot i{display:none}}
+
+/* 11.12.2026 доводка по разбору Hallmark: вход первого экрана, линии, читаемость подписей */
+html,body{overflow-x:clip}
+.about{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.stage::before{content:"";position:absolute;inset:0;background:inherit;z-index:0;transform-origin:50% 60%;animation:stageZoom 2.8s cubic-bezier(.22,.61,.36,1) both}
+.stage::after{z-index:1}
+.stage .kicker,.stage h1,.stage .sub,.stage .btn-row{animation:stageIn 1s cubic-bezier(.22,.61,.36,1) both}
+.stage h1{animation-name:stageName;animation-duration:1.4s;animation-delay:.1s}
+.stage .kicker{animation-delay:0s}
+.stage .sub{animation-delay:.35s}
+.stage .btn-row{animation-delay:.5s}
+.scroll-hint{animation:hintIn 1s .9s ease both}
+@keyframes hintIn{from{opacity:0}to{opacity:1}}
+.scroll-hint::after{transform-origin:top;animation:hintLine 2.2s 1.6s ease-in-out infinite}
+@keyframes stageZoom{from{transform:scale(1.07)}to{transform:none}}
+@keyframes stageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes stageName{from{opacity:0;letter-spacing:.3em}to{opacity:1;letter-spacing:.12em}}
+@keyframes hintLine{0%{transform:scaleY(0);opacity:1}50%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+footer a::after,.nav a::after{right:0;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+footer a:hover::after,.nav a:hover::after{transform:scaleX(1)}
+.lot{position:relative}
+.lot::before{content:"";position:absolute;left:0;top:0;height:1px;width:100%;background:var(--brass);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+.lot:hover::before{transform:scaleX(1)}
+.lot .area,.card .more,.article .meta,.field label,footer b,th,.kicker{font-size:12px}
+@media (prefers-reduced-motion:reduce){
+  .stage::before,.stage .kicker,.stage h1,.stage .sub,.stage .btn-row,.scroll-hint,.scroll-hint::after{animation:none}
+  .lot::before,footer a::after,.nav a::after{transition:none}
+}
