@@ -281,7 +281,7 @@ footer a:hover::after,.nav a:hover::after{right:0}
 
 /* 11.12.2026 доводка по разбору Hallmark: вход первого экрана, линии, читаемость подписей */
 html,body{overflow-x:clip}
-.about{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(min-width:901px){.about{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .stage::before{content:"";position:absolute;inset:0;background:inherit;z-index:0;transform-origin:50% 60%;animation:stageZoom 2.8s cubic-bezier(.22,.61,.36,1) both}
 .stage::after{z-index:1}
 .stage .kicker,.stage h1,.stage .sub,.stage .btn-row{animation:stageIn 1s cubic-bezier(.22,.61,.36,1) both}
