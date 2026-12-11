@@ -306,3 +306,6 @@ footer a:hover::after,.nav a:hover::after{transform:scaleX(1)}
   .stage::before,.stage .kicker,.stage h1,.stage .sub,.stage .btn-row,.scroll-hint,.scroll-hint::after{animation:none}
   .lot::before,footer a::after,.nav a::after{transition:none}
 }
+/* 11.12.2026 цена-диапазон на телефоне в одну строку (VR Vake: $3 100 - 4 500 за м²) */
+.lot .price{white-space:nowrap}
+@media(max-width:420px){.lot .price{font-size:clamp(22px,7.4vw,32px)}}
